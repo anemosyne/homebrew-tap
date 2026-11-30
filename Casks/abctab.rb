@@ -1,6 +1,6 @@
 cask "abctab" do
-  version "1.5.0"
-  sha256 "935cc38afd2a624f746f74421fef5640af2181e51397f4a90b675e40c18da8c8"
+  version "1.5.1"
+  sha256 "c7c2595efc5a3e410c8fc1a1c238a59c8762c4371acd34b365039bd43afde216"
 
   url "https://solocraft.app/downloads/AbcTab-#{version}.dmg"
   name "AbcTab"
