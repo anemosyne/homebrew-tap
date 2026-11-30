@@ -1,6 +1,6 @@
 cask "fovelle" do
-  version "1.4.3"
-  sha256 "8e695fac15081e7d862b37a19caf4cd99ccdc131b8d675e48782d976675a8c3c"
+  version "1.5.2"
+  sha256 "ca09e328102b1d24ac675b92a008b9f15c3ea0e00c98c3f9689a0de73facb9b5"
 
   url "https://github.com/inostarlin-passion/Fovelle/releases/download/v#{version}/Fovelle-v#{version}-macOS-universal.zip"
   name "Fovelle"
