@@ -1,6 +1,6 @@
 cask "kubebar" do
-  version "1.7.2"
-  sha256 "237f998ca5414238266246f5d9da639ee761e5ef787c5693388e4841dd80ac99"
+  version "1.7.3"
+  sha256 "2a6f8d21cb30a2baf1c9d28a04a8153911f56f8799c0596c07888603dddc0e05"
 
   url "https://kubebar.app/download/Kubebar-#{version}.dmg"
   name "Kubebar"
