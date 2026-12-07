@@ -1,6 +1,6 @@
 cask "winc" do
-  version "0.2.145"
-  sha256 "cd28c607f4ac78f3dfc5f70f3ffb73b8e8b39d6bd61bd960e43ed3eb3c582d4a"
+  version "0.2.441"
+  sha256 "8b52bcf02887c7d96a75841d54755038eec89dd25ca0fc000ca2a25de9f39b1a"
 
   url "https://winc.si/releases/Winc-#{version}-macos-arm64.dmg"
   name "Winc"
