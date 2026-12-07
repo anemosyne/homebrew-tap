@@ -1,6 +1,6 @@
 cask "fluxdown" do
-  version "0.6.9"
-  sha256 "197d6d8238518bceeddbfc5f6ae264ee4c147976de3ea64166b5287303c8bb97"
+  version "0.6.10"
+  sha256 "b52479a5ec44d5baf0065bbf88e776bcabeef352197c314e5d831be8592fbd9b"
 
   url "https://github.com/zerx-lab/FluxDown/releases/download/v#{version}/FluxDown-#{version}-macos-arm64.dmg"
   name "FluxDown"
