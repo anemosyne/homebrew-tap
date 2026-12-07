@@ -1,6 +1,6 @@
 cask "mdview-pro" do
-  version "2.0.34"
-  sha256 "ebd50072e5084f4506c90d0ef67051837f64f545adb0f9234a47e5933fc4758d"
+  version "2.0.38"
+  sha256 "cbe7e62f8fcef1a96f8a92459704358cb4fb5c6438e077e3a60493766dcb101e"
 
   url "https://www.mdview.cn/download/mdview-macos-pro-#{version}.dmg"
   name "mdview Pro"
