@@ -1,6 +1,6 @@
 cask "imference-desktop-go" do
-  version "0.7.0"
-  sha256 "704cb286ece09e9fe353ebb580461baacf41b35d8f59a3a026c054ef42b87a5c"
+  version "0.8.1"
+  sha256 "b94797baa8fcfde07d204b8ac3e214201c3154d954327038acb57a67c7adbf91"
 
   url "https://github.com/Publikey/imference-desktop/releases/download/v#{version}/imference-desktop-go-macos-universal.dmg"
   name "imference-desktop-go"
