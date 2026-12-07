@@ -1,6 +1,6 @@
 cask "pipnow" do
-  version "1.0.9,440"
-  sha256 "67e5916e8e2aca7280a114ed69b7aca99026d0c9dd064ba8641a23d7dcf6177c"
+  version "1.0.10,449"
+  sha256 "ef17393ca38dd3efe504ab0c895484d5fd09489c61528876a4d032ce7549228b"
 
   url "https://dl.pipnow.app/PipNow-#{version.csv.first}-b#{version.csv.second}.dmg"
   name "PipNow"
