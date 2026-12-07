@@ -1,6 +1,6 @@
 cask "glide-ai" do
-  version "1.1.23"
-  sha256 "500d92e676befeed31ceb9749f7e5e42d27d4a2dc2ff8195c7b88ae909593d69"
+  version "1.1.37"
+  sha256 "a2f08fb4c9a56f6d089bfc21bc71e0278604ce10d2c12abe9ccad645549501b7"
 
   url "https://glide-ai.fun/downloads/Glide_v#{version}_arm64.dmg"
   name "Glide"
