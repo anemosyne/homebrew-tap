@@ -1,6 +1,6 @@
 cask "mash" do
-  version "0.33.0"
-  sha256 "e290ce60b18eb58485687da5d155acfe63cfc3d3b5b87cfcda784129b453e39a"
+  version "0.36.0"
+  sha256 "dc6a817787c0a895009d5bf8cf39d3af8067823fb2be90dbbe0c20fc606b8a21"
 
   url "https://github.com/ZaiZheTingDun/mash-app/releases/download/v#{version}/Mash_#{version}_aarch64.dmg"
   name "Mash"
