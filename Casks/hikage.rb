@@ -1,6 +1,6 @@
 cask "hikage" do
-  version "0.10.3"
-  sha256 "6331f15e9d643c28a4d32ba970984411cc5facdf2075467ad2e6a280780b09b2"
+  version "0.11.1"
+  sha256 "a5cbce7db1a064d217cabea62b980740ee6bde30efad6c17a6e1c70a1516f984"
 
   url "https://downloads.hikage.app/app.hikage.Hikage/stable/Hikage-#{version}-macOS.zip"
   name "Hikage"
