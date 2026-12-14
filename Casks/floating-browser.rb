@@ -1,6 +1,6 @@
 cask "floating-browser" do
-  version "0.2.11"
-  sha256 "9ee96a55c900649a107620ea3aa5f5e4cd53a6d9ef201f08b201fd40a167b1ff"
+  version "0.2.12"
+  sha256 "2b7d936c5a894bab43261de9062bb7a37d929e3d10c3e355282a9dc129dda6d1"
 
   url "https://floating-browser.xyptkd.cn/downloads/floating-browser-#{version}-macos-arm64.dmg"
   name "悬浮浏览器"
