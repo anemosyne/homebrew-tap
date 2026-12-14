@@ -1,6 +1,6 @@
 cask "clickmate" do
-  version "1.3.7"
-  sha256 "629bd3b8b3bac3cf642b3c50cee61544e1d585f63b8eecb46ff2264d842bd9b7"
+  version "1.3.8"
+  sha256 "453c68a571347c82f978e9af73129e1bcde3ae90b109395e61942f0bf10fa1e1"
 
   url "https://github.com/Funnyrz/ClickMate/releases/download/v#{version}/ClickMate-#{version}-universal-unsigned.dmg"
   name "ClickMate"
