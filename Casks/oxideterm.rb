@@ -1,6 +1,6 @@
 cask "oxideterm" do
-  version "2.5.1"
-  sha256 "66d68ad6aefa9a0fa5e04c24600e20e4070fbb07fba5f8d2e2133a5d631fdf49"
+  version "2.5.2"
+  sha256 "b89d622dd3219ffca9f6bd0a0b11d230c69bc07a165aa8375cd4d012ead9543f"
 
   url "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v#{version}/OxideTerm_#{version}_macos_arm64.dmg"
   name "OxideTerm"
