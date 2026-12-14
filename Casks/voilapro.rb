@@ -1,6 +1,6 @@
 cask "voilapro" do
-  version "1.7.12"
-  sha256 "e5931942152bb96bc7955642311da116a71c02f1ce74947117b3d49c3732e6ec"
+  version "1.7.13"
+  sha256 "88382ecb454845513c47accaaa48a22154542397ecc6e1295aa2c3c5f9c5c2e1"
 
   url "https://voilapro.app/releases/VoilaPro-#{version}.dmg"
   name "Voilà Pro"
