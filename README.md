@@ -1,6 +1,6 @@
 # anemosyne/homebrew-tap
 
-自建 Homebrew tap —— 收录 macOS 上**没有官方 cask** 的应用。
+优先使用 Homebrew 官方 Cask，其次使用应用作者维护的 tap。两者都没有可用版本时，才在这里维护。
 
 ## 用法
 
@@ -15,6 +15,21 @@ nix-darwin 声明式使用：
 taps  = [ "anemosyne/tap" ];
 casks = [ "anemosyne/tap/tty7" ];
 ```
+
+## 已迁出的 Cask
+
+使用 `brew install --cask` 或配置 nix-darwin 时，请将原来的 `anemosyne/tap/<name>` 替换为下表中的名称。
+
+| 应用 | 当前来源 |
+|---|---|
+| AIME | `zoolapp/tap/aime` |
+| FileMint | `filemintapp/tap/filemint` |
+| Foyer | `pinweb/tap/foyer` |
+| HatchZip | `xevrion/tap/hatchzip` |
+| Huncrow | `licoy/tap/huncrow` |
+| Ropy | `weihyo/tap/ropy` |
+| VisiGrid | `visigrid/tap/visigrid` |
+| winc | `winc`（Homebrew 官方） |
 
 ## 约定
 
