@@ -1,6 +1,6 @@
 cask "easypostman" do
-  version "6.3.10"
-  sha256 "a3a4cd6a34a54936cc618399715137b55208ed8f70883a67e4bdf9232b0b51ac"
+  version "6.3.12"
+  sha256 "4cc51e9207ec164bb4ad0737fbc9f5c003430184ea32fbf21177b10e2295bef5"
 
   url "https://github.com/lakernote/easy-postman/releases/download/v#{version}/EasyPostman-#{version}-macos-arm64.dmg"
   name "EasyPostman"
