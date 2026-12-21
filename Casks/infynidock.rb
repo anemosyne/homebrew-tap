@@ -1,6 +1,6 @@
 cask "infynidock" do
-  version "3.0.2"
-  sha256 "5910ee70fae9fb0871d25458deb3790d9958faf5075b721d6b9fd5e6251b920b"
+  version "3.1.0"
+  sha256 "8287627d569e556082c8cc3fd05056696ad883dffeed9fa3608d10009b8578ac"
 
   url "https://github.com/yeelone/InfyniDock/releases/download/#{version}/InfyniDock-Installer-#{version}.dmg"
   name "InfyniDock"
