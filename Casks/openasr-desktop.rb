@@ -1,6 +1,6 @@
 cask "openasr-desktop" do
-  version "0.1.24"
-  sha256 "a7c27ba412f80d8a32c690541696b6cb05a6d6b4f7d4798516784d7a4ff8a155"
+  version "0.2.2"
+  sha256 "9c32e570815eae100cf66b0503ddd22804afa1e5433ad812d230accf287ba40b"
 
   url "https://github.com/QuintinShaw/openasr/releases/download/desktop-v#{version}/OpenASR-Desktop-#{version}-aarch64.dmg"
   name "OpenASR Desktop"
