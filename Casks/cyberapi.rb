@@ -1,6 +1,6 @@
 cask "cyberapi" do
-  version "0.8.0"
-  sha256 "9fdb4fb0744f924a45df3e547e0e87e62096f70d4acba2399797a452c94c38b7"
+  version "0.9.0"
+  sha256 "6fc58b8a9926b6b61decdf6dffad85ac2e93e763cc89201412200f541384b072"
 
   url "https://github.com/vicanso/cyberapi/releases/download/v#{version}/cyberapi-#{version}-aarch64-apple-darwin.dmg"
   name "CyberAPI"
