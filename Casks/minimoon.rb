@@ -1,6 +1,6 @@
 cask "minimoon" do
-  version "4.6,40060"
-  sha256 "981b93029e56f8ffb89aa4803fe213b6ae0eeea644b7fa6a6ded4410d4b8f18a"
+  version "4.7,40070"
+  sha256 "50c4b277d7c2addfe3a788265c161d0965f97743514f1e059818c556c3ccd22a"
 
   url "https://minimoon-dist.plastaq.com/MiniMoon-#{version.csv.first}+#{version.csv.second}.dmg"
   name "MiniMoon"
