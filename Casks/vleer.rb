@@ -1,6 +1,6 @@
 cask "vleer" do
-  version "0.3.0"
-  sha256 "a3a286f6368de8b10978979c603c2c8352dc8f61d5c1e859c694ec95dca988f7"
+  version "0.4.0"
+  sha256 "b6b3b3a3c9d2bf85132d97de504ea0005ace2d12d77d6e85ac866b57bd5b35b4"
 
   url "https://github.com/vleerapp/vleer/releases/download/v#{version}/Vleer-#{version}-aarch64.dmg"
   name "Vleer"
