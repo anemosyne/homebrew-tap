@@ -1,6 +1,6 @@
 cask "relaycraft" do
-  version "1.7.1"
-  sha256 "24e73e934d28ab717f423f41eec664a952bbeb4d0e988ca9b44ef7fcda3e53c9"
+  version "1.8.0"
+  sha256 "e2ac8557a852d038ab1cf2ef2cb154285450643c4d4b249ddaee5cfde8401d0a"
 
   url "https://github.com/relaycraft/relaycraft/releases/download/v#{version}/RelayCraft_#{version}_universal-apple-darwin.dmg"
   name "RelayCraft"
