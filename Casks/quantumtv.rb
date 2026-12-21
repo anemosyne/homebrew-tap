@@ -1,6 +1,6 @@
 cask "quantumtv" do
-  version "0.7.7"
-  sha256 "efa7cc82d8d2cd67d031d8a7361a7e99916a335414f231f8dc600dce2fc265d0"
+  version "0.8.0"
+  sha256 "c11d2a2645e9f2479e9a6ceb32fb8cf6f41d41ab4b7005fab0926403ecf221ef"
 
   url "https://github.com/Geon97/QuantumTV/releases/download/v#{version}/QuantumTV_#{version}_aarch64.dmg"
   name "QuantumTV"
