@@ -1,6 +1,6 @@
 cask "vynody" do
-  version "3.11.0,1"
-  sha256 "bc910675dbe9cbeca9653adec1848e0345efc4b4b9bdf2103d435b512837a0bf"
+  version "3.11.5,1"
+  sha256 "d8cedb469ca83d612275bf5346f8eaeb6650d6765f7f8376e180739a25f61d4b"
 
   url "https://github.com/axel10/vynody/releases/download/#{version.csv.first}/vynody-macos-#{version.csv.first}-#{version.csv.second}.dmg"
   name "Vynody"
