@@ -1,6 +1,6 @@
 cask "pawse" do
-  version "0.9.9"
-  sha256 "517ec75e4419986759ebd9b7ad1f5f49cf256a5c4a1ee81a359d8064c502b001"
+  version "0.10.1"
+  sha256 "9398b32bb5990573bf5679cf6f0a10d39560f276abf54123dcfe99ef64effeae"
 
   url "https://github.com/popovpsk/pawse/releases/download/v#{version}/Pawse_#{version}_aarch64.dmg"
   name "Pawse"
