@@ -1,6 +1,6 @@
 cask "liveglot" do
-  version "0.9.1"
-  sha256 "1a71eed756547be7a016c6e03996fd8f11ffaa38d56b06221a840a5a51244f6e"
+  version "0.9.2"
+  sha256 "83c0bcf2ce6a2b49311908e377f79c5a46bfc45eee8f26803e80b4244b525799"
 
   url "https://download.liveglot.app/updates/liveglot-#{version}-darwin-arm64.tar.gz"
   name "Liveglot"
