@@ -24,9 +24,11 @@ casks = [ "anemosyne/tap/tty7" ];
 |---|---|
 | AIME | `zoolapp/tap/aime` |
 | FileMint | `filemintapp/tap/filemint` |
+| FluxDown | `fluxdown`（Homebrew 官方） |
 | Foyer | `pinweb/tap/foyer` |
 | HatchZip | `xevrion/tap/hatchzip` |
 | Huncrow | `licoy/tap/huncrow` |
+| OxideTerm | `oxideterm`（Homebrew 官方） |
 | Ropy | `weihyo/tap/ropy` |
 | VisiGrid | `visigrid/tap/visigrid` |
 | winc | `winc`（Homebrew 官方） |
