@@ -78,6 +78,33 @@ Homebrew **曾经**支持 `brew install --cask --no-quarantine`（安装时就�
 **静默接受、静默忽略**——不报错，也不生效。看着像声明式解决了，实际什么都没做。
 别用它。
 
+### ad hoc 应用：用本机证书重签，避免每次升级都重新授权
+
+ad hoc 签名的 designated requirement 就是 `cdhash`，每个版本都不一样，
+所以每次升级后辅助功能、录屏、麦克风等 TCC 授权都会失效。
+用自己的 Apple Development 证书（免费 Apple ID 即可）重签后，requirement 变成
+`identifier + 证书 CN`，跨版本、续签证书后都不变，授权就能保留。
+
+cask 的 `postflight_steps` 跑在 Homebrew 沙箱里，沙箱禁止读 `~/Library/Keychains`，
+所以重签放在 tap 外部命令 `brew resign` 里：
+
+```bash
+brew trust --command anemosyne/tap/resign   # 外部命令需先信任，只需一次
+export HOMEBREW_CODESIGN_IDENTITY=<SHA-1>   # security find-identity -v -p codesigning
+brew resign --dry-run                        # 列出会重签的应用
+brew resign [<cask>...]                      # 重签并去掉 quarantine
+```
+
+扫描所有已安装 cask（不限本 tap），只处理 `Signature=adhoc` 的，已重签或正式签名的跳过，可重复执行。
+想在 `brew install/upgrade` 后自动执行，在 shell 配置里包一层：
+
+```zsh
+brew() { command brew "$@" || return; [[ $1 == (install|reinstall|upgrade) ]] && command brew resign }
+```
+
+⚠️ 带 `auto_updates` 的应用（ccbar、glide-ai、lyrics-plus、sollin）自更新后会变回 ad hoc，需再跑一次。
+⚠️ 重签后应用未公证，`spctl` 会显示 rejected；已去掉 quarantine，启动不受影响。
+
 ## 维护
 
 上游失效时（作者弃坑 / 删库 / 改了资产命名），`brew livecheck` 会报错。
