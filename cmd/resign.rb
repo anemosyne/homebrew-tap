@@ -12,7 +12,7 @@ module Homebrew
         description <<~EOS
           用本机代码签名证书（`$HOMEBREW_CODESIGN_IDENTITY`，没设则自动选唯一的一张）重签已安装 cask 里的 ad hoc 应用，并去掉 quarantine。
           重签后 designated requirement 不再是 cdhash，升级后 TCC 授权（辅助功能、录屏等）不丢。
-          不带参数时只列出在 TCC 数据库里有授权记录的 ad hoc 应用（终端需要“完全磁盘访问”），不签名；
+          不带参数时只列出 ad hoc 应用、不签名；终端有“完全磁盘访问”时只列有 TCC 授权记录的；
           指定 <cask> 才真正重签（不看 TCC）。已有正式签名的应用不动，可重复执行。
         EOS
         switch "-n", "--dry-run", description: "只列出会重签的应用。"
@@ -41,18 +41,24 @@ module Homebrew
                  found.map { |sha, name| "  #{sha}  #{name}" }.join("\n")
           end
         end
-        # 不指定 cask 时只处理有 TCC 授权记录的应用。辅助功能、录屏、输入监控记在系统库里，两个库都要读。
+        # 不指定 cask 时只列有 TCC 授权记录的应用。辅助功能、录屏、输入监控记在系统库里，两个库都要读。
+        # 读不到（终端没有完全磁盘访问）就不筛选，反正只列出不签名。
         if args.named.none?
-          grants = ["~/Library/Application Support/com.apple.TCC/TCC.db",
-                    "/Library/Application Support/com.apple.TCC/TCC.db"].flat_map do |db|
-            db = File.expand_path(db)
-            out = Utils.popen_read("/usr/bin/sqlite3", "-readonly", db,
-                                   "SELECT client, service FROM access WHERE client_type = 0 AND auth_value > 0")
-            odie "读不到 #{db}：给终端开“完全磁盘访问”，或直接指定 <cask>" unless $CHILD_STATUS.success?
-            out.lines.map { |l| l.chomp.split("|", 2) }
+          rows = []
+          ["~/Library/Application Support/com.apple.TCC/TCC.db",
+           "/Library/Application Support/com.apple.TCC/TCC.db"].each do |db|
+            out = Utils.popen_read("/usr/bin/sqlite3", "-readonly", File.expand_path(db),
+                                   "SELECT client, service FROM access WHERE client_type = 0 AND auth_value > 0",
+                                   err: File::NULL)
+            unless $CHILD_STATUS.success?
+              opoo "读不到 TCC 库（终端没有“完全磁盘访问”），下面列出全部 ad hoc 应用，未按授权筛选"
+              rows = nil
+              break
+            end
+            rows.concat(out.lines.map { |l| l.chomp.split("|", 2) })
           end
-          grants = grants.group_by(&:first)
-                         .transform_values { |rs| rs.map { |r| r.last.delete_prefix("kTCCService") }.uniq }
+          grants = rows&.group_by(&:first)
+                       &.transform_values { |rs| rs.map { |r| r.last.delete_prefix("kTCCService") }.uniq }
         end
 
         apps.select { |_, app| app.directory? }.each do |token, app|
