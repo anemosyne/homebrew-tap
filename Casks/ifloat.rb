@@ -1,6 +1,6 @@
 cask "ifloat" do
-  version "1.0.3"
-  sha256 "4f758faf966f70c80243ab76b0e0e876d1ecd675a572e091826b9f81e8b3ea66"
+  version "1.0.4"
+  sha256 "cea8b02b45ce8720cdbef33c4f8ef60082f4024a9635db672f2dfad7ed8ce10e"
 
   url "https://ifloat.app/ifloat/artifacts/#{version}/iFloat-#{version}.dmg"
   name "iFloat"
