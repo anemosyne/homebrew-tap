@@ -40,7 +40,7 @@ casks = [ "anemosyne/tap/tty7" ];
   livecheck 读应用内的更新清单。URL 永远指向 latest，无法固定校验和。
   ⚠️ 这类没有完整性校验。
 - 每个 cask 都带 `livecheck`，可用 `brew livecheck --cask anemosyne/tap/<name>` 查上游新版。
-- `.github/workflows/bump.yml` 每周一自动 livecheck + `brew bump-cask-pr`，直接提交到 main；
+- `.github/workflows/bump.yml` 每 3 天（每月 1/4/7…31 号）自动 livecheck + `brew bump-cask-pr`，直接提交到 main；
   也可在 Actions 页手动触发。
 - `zap` 段按 bundle ID 生成标准四件套（Application Support / Caches / Preferences /
   Saved Application State）。**不保证完整**——各应用私有的残留路径需要时再补。
