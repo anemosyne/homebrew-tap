@@ -96,6 +96,8 @@ brew resign [<cask>...]                      # 重签并去掉 quarantine
 ```
 
 扫描所有已安装 cask（不限本 tap），只处理 `Signature=adhoc` 的，已重签或正式签名的跳过，可重复执行。
+不带参数时**只重签在 TCC 数据库里有授权记录的应用**（会列出是哪些权限），用不到权限的应用不动。
+读 TCC 库需要给终端开「完全磁盘访问」，没开会报错退出；直接写 `brew resign <cask>` 则不看 TCC。
 想在 `brew install/upgrade` 后自动执行，在 shell 配置里包一层：
 
 ```zsh
