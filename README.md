@@ -90,7 +90,7 @@ cask 的 `postflight_steps` 跑在 Homebrew 沙箱里，沙箱禁止读 `~/Libra
 
 ```bash
 brew trust --command anemosyne/tap/resign   # 外部命令需先信任，只需一次
-export HOMEBREW_CODESIGN_IDENTITY=<SHA-1>   # security find-identity -v -p codesigning
+export HOMEBREW_CODESIGN_IDENTITY=<SHA-1>   # 可选：钥匙串里只有一张签名证书时自动用它
 brew resign                                  # 只列出：有 TCC 授权记录的 ad hoc 应用及其权限，不签名
 brew resign <cask>...                        # 真正重签并去掉 quarantine（-n 只预览）
 ```

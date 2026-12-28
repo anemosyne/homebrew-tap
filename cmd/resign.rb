@@ -10,7 +10,7 @@ module Homebrew
     class Resign < AbstractCommand
       cmd_args do
         description <<~EOS
-          用 `$HOMEBREW_CODESIGN_IDENTITY` 重签已安装 cask 里的 ad hoc 应用，并去掉 quarantine。
+          用本机代码签名证书（`$HOMEBREW_CODESIGN_IDENTITY`，没设则自动选唯一的一张）重签已安装 cask 里的 ad hoc 应用，并去掉 quarantine。
           重签后 designated requirement 不再是 cdhash，升级后 TCC 授权（辅助功能、录屏等）不丢。
           不带参数时只列出在 TCC 数据库里有授权记录的 ad hoc 应用（终端需要“完全磁盘访问”），不签名；
           指定 <cask> 才真正重签（不看 TCC）。已有正式签名的应用不动，可重复执行。
@@ -21,17 +21,26 @@ module Homebrew
 
       sig { override.void }
       def run
-        identity = ENV.fetch("HOMEBREW_CODESIGN_IDENTITY", nil)
-        if identity.blank?
-          odie "先设置 HOMEBREW_CODESIGN_IDENTITY（security find-identity -v -p codesigning 里的 SHA-1）"
-        end
-
         casks = Cask::Caskroom.casks
         if args.named.any?
           casks = casks.select { |c| args.named.include?(c.token) || args.named.include?(c.full_name) }
         end
         apps = casks.flat_map { |c| c.artifacts.grep(Cask::Artifact::App).map { |a| [c.token, a.target] } }
         list_only = args.named.none? || args.dry_run?
+
+        # 没设 HOMEBREW_CODESIGN_IDENTITY 时，钥匙串里恰好一张有效签名证书就用它，多张要求明确指定。
+        identity = ENV.fetch("HOMEBREW_CODESIGN_IDENTITY", nil).presence
+        if identity.nil? && !list_only
+          found = Utils.popen_read("/usr/bin/security", "find-identity", "-v", "-p", "codesigning")
+                       .scan(/^\s*\d+\) ([0-9A-F]{40}) "(.+)"$/)
+          case found.length
+          when 0 then odie "钥匙串里没有有效的代码签名证书"
+          when 1 then identity = found.first.first
+          else
+            odie "有 #{found.length} 张签名证书，用 HOMEBREW_CODESIGN_IDENTITY 指定其中一张的 SHA-1：\n" +
+                 found.map { |sha, name| "  #{sha}  #{name}" }.join("\n")
+          end
+        end
         # 不指定 cask 时只处理有 TCC 授权记录的应用。辅助功能、录屏、输入监控记在系统库里，两个库都要读。
         if args.named.none?
           grants = ["~/Library/Application Support/com.apple.TCC/TCC.db",
