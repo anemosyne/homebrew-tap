@@ -1,6 +1,6 @@
 cask "arklet" do
-  version "0.7.0"
-  sha256 "e60e36de6d7626c5c5b61f75f47cdad3c36e5b88c2aa9ec1daa8af304d999d11"
+  version "0.7.1"
+  sha256 "12f5bb062304158145f0a2e5b725114b99453495393322513ef4fe867b7ec847"
 
   url "https://downloads.arklet.app/Arklet-#{version}.dmg"
   name "Arklet"
