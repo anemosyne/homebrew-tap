@@ -12,8 +12,8 @@ module Homebrew
         description <<~EOS
           用 `$HOMEBREW_CODESIGN_IDENTITY` 重签已安装 cask 里的 ad hoc 应用，并去掉 quarantine。
           重签后 designated requirement 不再是 cdhash，升级后 TCC 授权（辅助功能、录屏等）不丢。
-          不带参数时只处理在 TCC 数据库里有授权记录的应用（终端需要“完全磁盘访问”）；
-          指定 <cask> 则不看 TCC，直接处理。已有正式签名的应用不动，可重复执行。
+          不带参数时只列出在 TCC 数据库里有授权记录的 ad hoc 应用（终端需要“完全磁盘访问”），不签名；
+          指定 <cask> 才真正重签（不看 TCC）。已有正式签名的应用不动，可重复执行。
         EOS
         switch "-n", "--dry-run", description: "只列出会重签的应用。"
         named_args :cask
@@ -30,7 +30,8 @@ module Homebrew
         if args.named.any?
           casks = casks.select { |c| args.named.include?(c.token) || args.named.include?(c.full_name) }
         end
-        apps = casks.flat_map { |c| c.artifacts.grep(Cask::Artifact::App).map(&:target) }
+        apps = casks.flat_map { |c| c.artifacts.grep(Cask::Artifact::App).map { |a| [c.token, a.target] } }
+        list_only = args.named.none? || args.dry_run?
         # 不指定 cask 时只处理有 TCC 授权记录的应用。辅助功能、录屏、输入监控记在系统库里，两个库都要读。
         if args.named.none?
           grants = ["~/Library/Application Support/com.apple.TCC/TCC.db",
@@ -45,7 +46,7 @@ module Homebrew
                          .transform_values { |rs| rs.map { |r| r.last.delete_prefix("kTCCService") }.uniq }
         end
 
-        apps.select(&:directory?).each do |app|
+        apps.select { |_, app| app.directory? }.each do |token, app|
           info = Utils.popen_read("/usr/bin/codesign", "-dv", app.to_s, err: :out)
           next unless info.include?("Signature=adhoc")
 
@@ -54,12 +55,19 @@ module Homebrew
             next if services.blank?
           end
 
-          ohai ["重签 #{app}", services&.join(", ")].compact.join("  ")
-          next if args.dry_run?
+          if list_only
+            puts [token, app, services&.join(", ")].compact.join("  ")
+            next
+          end
 
+          ohai "重签 #{app}"
           system "/usr/bin/codesign", "--force", "--deep", "--preserve-metadata=entitlements",
                  "--sign", identity, app.to_s
-          opoo "#{app} 重签失败" unless $CHILD_STATUS.success?
+          unless $CHILD_STATUS.success?
+            opoo "#{app} 重签失败，保留 quarantine"
+            next
+          end
+
           system "/usr/bin/xattr", "-dr", "com.apple.quarantine", app.to_s
         end
       end

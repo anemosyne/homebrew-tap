@@ -91,18 +91,24 @@ cask 的 `postflight_steps` 跑在 Homebrew 沙箱里，沙箱禁止读 `~/Libra
 ```bash
 brew trust --command anemosyne/tap/resign   # 外部命令需先信任，只需一次
 export HOMEBREW_CODESIGN_IDENTITY=<SHA-1>   # security find-identity -v -p codesigning
-brew resign --dry-run                        # 列出会重签的应用
-brew resign [<cask>...]                      # 重签并去掉 quarantine
+brew resign                                  # 只列出：有 TCC 授权记录的 ad hoc 应用及其权限，不签名
+brew resign <cask>...                        # 真正重签并去掉 quarantine（-n 只预览）
 ```
 
-扫描所有已安装 cask（不限本 tap），只处理 `Signature=adhoc` 的，已重签或正式签名的跳过，可重复执行。
-不带参数时**只重签在 TCC 数据库里有授权记录的应用**（会列出是哪些权限），用不到权限的应用不动。
-读 TCC 库需要给终端开「完全磁盘访问」，没开会报错退出；直接写 `brew resign <cask>` 则不看 TCC。
-想在 `brew install/upgrade` 后自动执行，在 shell 配置里包一层：
+扫描所有已安装 cask（不限本 tap），只看 `Signature=adhoc` 的，已重签或正式签名的跳过，可重复执行。
+不带参数时只**列出**在 TCC 数据库里有授权记录的应用，用不到权限的不出现；重签必须写明 cask 名，
+避免升级后不看就把新版本连同已有授权一起放行。读 TCC 库需要给终端开「完全磁盘访问」，没开会报错退出。
+重签失败时保留 quarantine。
+
+想在升级后提醒有哪些待重签，在 shell 配置里包一层（只列出，不签名）：
 
 ```zsh
 brew() { command brew "$@" || return; [[ $1 == (install|reinstall|upgrade) ]] && command brew resign }
 ```
+
+**钥匙串**：codesign 第一次用私钥时会弹窗，选「允许」而不是「始终允许」，每次签名都要你确认。
+已经点过「始终允许」的：钥匙串访问 → 登录 → 密钥 → 证书对应的私钥 → 显示简介 → 访问控制，
+从列表里移除 `codesign`，勾选「允许前请求确认」。
 
 ⚠️ 带 `auto_updates` 的应用（ccbar、glide-ai、lyrics-plus、sollin）自更新后会变回 ad hoc，需再跑一次。
 ⚠️ 重签后应用未公证，`spctl` 会显示 rejected；已去掉 quarantine，启动不受影响。
