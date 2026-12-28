@@ -1,6 +1,6 @@
 cask "mind-elixir" do
-  version "1.12.0"
-  sha256 "2693e00c7c8b08e2f7327683f357e74afe79da4077488f2fa6a627770ca29c70"
+  version "1.13.0"
+  sha256 "0480cf8bfca707934b2484ecfd2eab5d19c3c953b10987bae8aec9160c9572f4"
 
   url "https://github.com/SSShooter/Mind-Elixir-Desktop-Release/releases/download/v#{version}/Mind.Elixir_#{version}_aarch64.dmg"
   name "Mind Elixir"
