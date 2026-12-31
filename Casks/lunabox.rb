@@ -1,6 +1,6 @@
 cask "lunabox" do
-  version "2.2.0"
-  sha256 "620ce7bf262b415f14c9441a4a8ee18d0b6afa8a968e32d50fbd20eeaae7288b"
+  version "2.3.0"
+  sha256 "20fb94bdce147730d1d42745edca73a04b3a92c4cc0e2a1dc06c2d90566e335d"
 
   url "https://github.com/Saramanda9988/LunaBox/releases/download/v#{version}/LunaBox-#{version}-macos-arm64.dmg"
   name "LunaBox"
