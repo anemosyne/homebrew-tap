@@ -1,6 +1,6 @@
 cask "bilisail" do
-  version "1.3.4+7"
-  sha256 "a7cce40e4c65c5c2db0d55dec6bfc343327c054d75f8f48219de666d68b92813"
+  version "1.3.5+0"
+  sha256 "789770ee2b9511d257f073c032d94521e4f0ba51466adda3ebe1810ee192e6d9"
 
   url "https://github.com/CKopoer/BiliSail/releases/download/v#{version.gsub("+", "%2B")}/BiliSail-#{version.gsub("+", "%2B")}-macos-arm64.dmg"
   name "BiliSail"
