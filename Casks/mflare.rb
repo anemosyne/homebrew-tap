@@ -1,6 +1,6 @@
 cask "mflare" do
-  version "0.13.2"
-  sha256 "d8c225cd2eade3569e4d647af2fe486ba73b685cce72de31fd70e95bdde58579"
+  version "0.13.3"
+  sha256 "bb44e6928fe1df7f8054cf778615a0486e65e2e00289d57a2d18a4fe85da7909"
 
   url "https://releases.yuy1n.io/mflare/MFlare-#{version}.zip"
   name "MFlare"
