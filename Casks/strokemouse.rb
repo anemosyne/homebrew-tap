@@ -1,6 +1,6 @@
 cask "strokemouse" do
-  version "0.0.42"
-  sha256 "7e4a33497047bce35b78b8b3c30628dbb892acefaeac168e160ddb7e45e9ddb6"
+  version "0.0.43"
+  sha256 "91c407a7b9fb5cd6c66e64cddcdab14a9b3933dcc3be0eb2c0e62af7d0ac9b9f"
 
   url "https://github.com/Licoy/StrokeMouse/releases/download/v#{version}/StrokeMouse-macos-arm64.dmg"
   name "StrokeMouse"
