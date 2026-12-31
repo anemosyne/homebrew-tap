@@ -1,6 +1,6 @@
 cask "pokoshot" do
-  version "1.6.0"
-  sha256 "ff97afaabc9bfa729421568eff6f6a86a233c054215be8fdb6e2c123487700ba"
+  version "1.8.1"
+  sha256 "c2294e903ec3a13ddbde1f9c3c1f82206dd3a9a06862492eccef883132ba5b1c"
 
   url "https://download.pokoshot.app/PokoShot-#{version}.zip"
   name "PokoShot"
