@@ -1,6 +1,6 @@
 cask "inscura" do
-  version "1.0.4"
-  sha256 "fbec8262fc30078f726e6059b2430fa63de48da6d516b96ac36772f9b3b0bfb9"
+  version "1.0.5"
+  sha256 "f6e6652f8b01aa0a0849242d65fa0ee91bdb22d139b21955739221cc48a312ad"
 
   url "https://api.inscura.app/api/v1/download/#{version}/darwin/aarch64?kind=installer&edition=full"
   name "Inscura"
