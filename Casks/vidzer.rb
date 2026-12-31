@@ -1,6 +1,6 @@
 cask "vidzer" do
-  version "1.3.1"
-  sha256 "103a656961080b2febfe6107bfa8096a01f99c097865040069aa8e0438133de4"
+  version "1.3.2"
+  sha256 "7263ed64973d344e5abbe8b62542789f513eee6013de0740180b98b258826984"
 
   url "https://github.com/vidzer-app/vidzer-releases/releases/download/v#{version}/Vidzer-#{version}-macos-arm64.dmg"
   name "Vidzer"
