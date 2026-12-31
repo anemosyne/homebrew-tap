@@ -1,6 +1,6 @@
 cask "markverse" do
-  version "0.2.4"
-  sha256 "57cf3ce58b482ee7d4584b60490a9c0856383d624cd116527d4401fddb3f084f"
+  version "0.2.5"
+  sha256 "4043246da75fd4c8f5e005fe8a8e2b9141bc0a6e4ee06871c23553ebe237adf3"
 
   url "https://github.com/markverse-app/markverse/releases/download/v#{version}/MarkVerse-v#{version}-macos-arm64.dmg"
   name "MarkVerse"
