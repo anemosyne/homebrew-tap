@@ -1,6 +1,6 @@
 cask "wu" do
-  version "1.8.1"
-  sha256 "76826bba7d6d2c03a200c84249911b9a614e76e2467993510838a6d9e7e6694f"
+  version "1.9.0"
+  sha256 "bbee33ab0f74d257302298baeb8f9f01a8f3f4e9861023c451aa51db23778510"
 
   url "https://github.com/dstrml/wu/releases/download/v#{version}/Wu-aarch64.dmg"
   name "Wu"
