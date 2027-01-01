@@ -1,6 +1,6 @@
 cask "ccbar" do
-  version "1.1.90"
-  sha256 "7379dcc961f556a457945c82cc8c6199a3b9e2787040b7020d89ce3a86d51f7b"
+  version "1.1.92"
+  sha256 "d86fac93ccd71d542c04d5544b05a4221b9d10894e5b7ef51d32c74e797bd514"
 
   url "https://github.com/nanvon/cc-bar/releases/download/v#{version}/CCBar.dmg"
   name "CCBar"
