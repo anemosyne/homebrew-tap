@@ -1,6 +1,6 @@
 cask "giligili" do
-  version "0.1.25"
-  sha256 "7b79a02056778f95bdfd75a22ccf28d6628b6421ead6262814522c97d0aeb8f1"
+  version "0.2.0"
+  sha256 "72ff0decd48bd8680f65dd962b2f2ef406d9c8e0258c6b403b80e15fb35ec5d3"
 
   url "https://github.com/mengdehong/GiliGili/releases/download/v#{version}/giligili-macos-arm64.dmg"
   name "GiliGili"
